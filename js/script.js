@@ -1,13 +1,4 @@
-/* =========================================
-   MÚSICA DE LA INVITACIÓN
-   ========================================= */
-
 const musica = document.getElementById("musica");
-
-
-/* =========================================
-   FUNCIÓN PARA ACTIVAR LA MÚSICA
-   ========================================= */
 
 function iniciarMusica() {
 
@@ -15,23 +6,11 @@ function iniciarMusica() {
 
         musica.play()
             .catch(() => {
-                // El navegador puede bloquear el audio
-                // hasta que exista una interacción válida.
             });
 
     }
 
 }
-
-
-/* =========================================
-   PRIMERA INTERACCIÓN
-   ========================================= */
-
-/*
-   Al tocar cualquier parte de la invitación,
-   se intenta activar la música.
-*/
 
 document.addEventListener(
     "click",
@@ -39,23 +18,11 @@ document.addEventListener(
     { once: true }
 );
 
-
-/*
-   En celular, la primera interacción táctil
-   también puede activar la música.
-*/
-
 document.addEventListener(
     "touchstart",
     iniciarMusica,
     { once: true }
 );
-
-
-/*
-   Si la persona hace scroll, también se intenta
-   activar la música.
-*/
 
 document.addEventListener(
     "scroll",
@@ -64,20 +31,11 @@ document.addEventListener(
 );
 
 
-/* =========================================
-   INTENTO DE AUTOPLAY AL CARGAR
-   ========================================= */
-
 window.addEventListener("load", function () {
 
     iniciarMusica();
 
 });
-
-
-/* =========================================
-   ZONAS CLICABLES SOBRE LA IMAGEN
-   ========================================= */
 
 const imagenInvitacion = document.querySelector(".invitacion-imagen");
 
@@ -133,22 +91,16 @@ imagenInvitacion.addEventListener("click", function (e) {
 
 });
 
-/* =========================================
-   SOBRE DE BIENVENIDA
-   ========================================= */
-
 const sobre = document.getElementById("sobre");
 
 sobre.addEventListener("click", function () {
 
-    // Música (si no existe o falla, no pasa nada)
     if (musica) {
         musica.play().catch(() => {});
     }
 
     sobre.classList.add("abrir");
 
-    // Confeti (solo si el script cargó)
     if (typeof confetti === "function") {
         confetti({
             particleCount: 150,
