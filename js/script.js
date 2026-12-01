@@ -138,15 +138,28 @@ imagenInvitacion.addEventListener("click", function (e) {
    ========================================= */
 
 const sobre = document.getElementById("sobre");
-const invitacionCard = document.querySelector(".invitacion");
 
 sobre.addEventListener("click", function () {
 
+    // Música (si no existe o falla, no pasa nada)
+    if (musica) {
+        musica.play().catch(() => {});
+    }
+
     sobre.classList.add("abrir");
+
+    // Confeti (solo si el script cargó)
+    if (typeof confetti === "function") {
+        confetti({
+            particleCount: 150,
+            spread: 90,
+            origin: { y: 0.6 }
+        });
+    }
 
     setTimeout(() => {
         sobre.style.display = "none";
-        invitacionCard.classList.add("mostrar");
+        imagenInvitacion.classList.add("mostrar");
     }, 800);
 
 });
